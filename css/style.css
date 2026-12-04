@@ -1,12 +1,41 @@
 /*
+  Load the JetBrains Mono font from Google Fonts (a free font service).
+  We do this so EVERY visitor sees the font, even if they haven't
+  installed it on their own computer.
+  - "family=JetBrains+Mono" picks the font (the + stands for a space).
+  - "wght@400;700" loads the normal (400) and bold (700) versions.
+  - "display=swap" shows a backup font right away while JetBrains Mono
+    downloads, so the text never appears blank.
+  Note: an @import line must be the very first thing in a CSS file,
+  above all other rules, or the browser will ignore it.
+*/
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+/*
   Global reset:
   Removes browser default spacing so we start clean.
+  It also sets the font for the whole site. Every element inside <body>
+  inherits this font unless another rule says otherwise.
 */
 body {
   margin: 0;
   background: white;
   color: black;
-  font-family: sans-serif;
+  /*
+    Use JetBrains Mono (loaded above) for all text.
+    If it can't load, the browser falls back to its own "monospace" font,
+    where every letter is the same width, so the look stays similar.
+  */
+  font-family: 'JetBrains Mono', monospace;
+  /*
+    Make ALL text on the site bold.
+    "bold" is the same as weight 700, which the @import line at the top
+    of this file already downloads. Like the font, every element inside
+    <body> inherits this, so the whole site turns bold from this one line.
+    To go back to normal text later, delete this line (or change it to
+    "font-weight: normal;").
+  */
+  font-weight: bold;
 }
 
 /*
