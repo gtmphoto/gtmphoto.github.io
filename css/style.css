@@ -248,8 +248,10 @@ img {
 
 /* On phones: stop sliding the offset photos sideways */
 @media (max-width: 600px) {
-  .group.two-offset-left img,
-  .group.two-offset-right img {
+  .group.two-offset-left img:first-child,
+  .group.two-offset-left img:last-child,
+  .group.two-offset-right img:first-child,
+  .group.two-offset-right img:last-child {
     transform: none;
   }
 }
