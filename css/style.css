@@ -246,8 +246,8 @@ img {
   display: block;
 }
 
-/* On phones: stop sliding the offset photos sideways */
-@media (max-width: 600px) {
+/* On phones (upright or sideways): stop sliding the offset photos sideways */
+@media (max-width: 600px), (max-height: 500px) {
   .group.two-offset-left img:first-child,
   .group.two-offset-left img:last-child,
   .group.two-offset-right img:first-child,
