@@ -94,7 +94,7 @@ img {
 /* ------------------------------
    TWO IMAGE GROUP STACKED
    ------------------------------ */
-.gropu.two-vertical {
+.group.two-vertical {
     max-width: var(--narrow-group);
 }
 
@@ -116,13 +116,13 @@ img {
 /* Top image */
 .group.two-offset-right img:first-child {
   width: 100%;               /* keep full width */
-  transform: translateX(17%); /* shift 25% of its width to the right */
+  transform: translateX(17%); /* shift 17% of its width to the right */
 }
 
 /* Bottom image */
 .group.two-offset-right img:last-child {
   width: 100%;
-  transform: translateX(-17%); /* shift left 25% */
+  transform: translateX(-17%); /* shift 17% of its width to the left */
 }
 
 /* ------------------------------
@@ -139,13 +139,13 @@ img {
 /* Top image */
 .group.two-offset-left img:first-child {
   width: 100%;               /* keep full width */
-  transform: translateX(-17%); /* shift 25% of its width to the right */
+  transform: translateX(-17%); /* shift 17% of its width to the left */
 }
 
 /* Bottom image */
 .group.two-offset-left img:last-child {
   width: 100%;
-  transform: translateX(17%); /* shift left 25% */
+  transform: translateX(17%); /* shift 17% of its width to the right */
 }
 
 /* ------------------------------
