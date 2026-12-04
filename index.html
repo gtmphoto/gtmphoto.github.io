@@ -20,35 +20,108 @@
 <body>
 
   <!--
-    Simple site navigation.
-    This will appear on every page eventually.
+    Page title, shown above the album tiles.
+    <h1> means "the main heading of this page".
+    class="page-title" lets the stylesheet make it big and centred,
+    without changing the <h1> titles on the album pages.
+    (The menu bar that used to be here was removed: the tiles below
+    replace it as the way to get to each album.)
   -->
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="projects/MSc.html">MSc</a>
-    <a href="projects/brians_bw.html">Brian's BW</a>
-    <a href="projects/pv_2025.html">PV 2025</a>
-    <a href="projects/final_battle.html">Final Battle</a>
-    <a href="projects/burnout.html">Burnout</a>
-    <a href="projects/one_day_vacay.html">One-Day-Vacay</a>
-    <a href="projects/at_the_nat.html">@ the Nat</a>
-    <a href="projects/interior.html">Interior</a>
-    <a href="projects/summer_26.html">Summer 26</a>
-  </nav>
+  <h1 class="page-title">Albums</h1>
 
   <!--
-    Main content area for the front-page "feed".
-    This is a vertical scroll of standalone images.
+    Main content area for the home page: a grid of album "tiles".
+    Each tile is one cover photo with the album name on top of it.
+    Clicking a tile opens that album.
+    The class "albums" is what the stylesheet (css/style.css) uses
+    to find this section and lay the tiles out in a grid.
   -->
-  <main class="feed">
+  <main class="albums">
 
     <!--
-      Each image is wrapped in a <figure>.
-      This gives us semantic meaning and flexibility later.
+      ONE TILE = ONE ALBUM.
+      - <a> makes the whole tile a link. "href" is the album page it opens.
+      - class="tile" lets the stylesheet give every tile the same look.
     -->
-    <figure>
-      <img src="https://live.staticflickr.com/65535/54172762614_db22c16843_b.jpg" alt="Test image 1">
-    </figure>
+    <a class="tile" href="projects/summer_26.html">
+      <!--
+        PASTE THE COVER PHOTO LINK BETWEEN THE QUOTES IN src=""
+        Example: src="https://live.staticflickr.com/....jpg"
+        Then describe the photo between the quotes in alt=""
+        (alt text is read out by screen readers, and it shows up
+        if the photo ever fails to load).
+      -->
+      <img src="https://live.staticflickr.com/65535/55666956845_ec7cbb9bff_b.jpg" alt="">
+      <!--
+        The album name. The stylesheet will place this on top of the photo
+        in mustard-yellow text. <span> is just a plain container for text.
+      -->
+      <span>Summer 26</span>
+    </a>
+
+    <!--
+      The rest of the albums, newest to oldest.
+      Each tile works exactly like the Summer 26 tile above
+      (see its comments for what every line does).
+      To add a cover photo: paste the link between the quotes in src=""
+      and a short description between the quotes in alt="".
+    -->
+
+    <!-- ===== INTERIOR ===== -->
+    <a class="tile" href="projects/interior.html">
+      <!-- PASTE THE COVER PHOTO LINK HERE (between the quotes in src="") -->
+      <img src="https://live.staticflickr.com/65535/55534050862_db8cb79030_b.jpg" alt="">
+      <span>Interior</span>
+    </a>
+
+    <!-- ===== @ THE NAT ===== -->
+    <a class="tile" href="projects/at_the_nat.html">
+      <!-- PASTE THE COVER PHOTO LINK HERE (between the quotes in src="") -->
+      <img src="https://live.staticflickr.com/65535/55527281266_2372958b4b_b.jpg" alt="">
+      <span>@ the Nat</span>
+    </a>
+
+    <!-- ===== ONE-DAY-VACAY ===== -->
+    <a class="tile" href="projects/one_day_vacay.html">
+      <!-- PASTE THE COVER PHOTO LINK HERE (between the quotes in src="") -->
+      <img src="https://live.staticflickr.com/65535/55157280138_529ec3d987_b.jpg" alt="">
+      <span>One-Day-Vacay</span>
+    </a>
+
+    <!-- ===== BURNOUT ===== -->
+    <a class="tile" href="projects/burnout.html">
+      <!-- PASTE THE COVER PHOTO LINK HERE (between the quotes in src="") -->
+      <img src="https://live.staticflickr.com/65535/55154991966_084fae1dd9_b.jpg" alt="">
+      <span>Burnout</span>
+    </a>
+
+    <!-- ===== FINAL BATTLE ===== -->
+    <a class="tile" href="projects/final_battle.html">
+      <!-- PASTE THE COVER PHOTO LINK HERE (between the quotes in src="") -->
+      <img src="https://live.staticflickr.com/65535/55068942371_d4345b9358_b.jpg" alt="">
+      <span>Final Battle</span>
+    </a>
+
+    <!-- ===== PV 2025 ===== -->
+    <a class="tile" href="projects/pv_2025.html">
+      <!-- PASTE THE COVER PHOTO LINK HERE (between the quotes in src="") -->
+      <img src="https://live.staticflickr.com/65535/55057142464_4da19dcaa8_b.jpg" alt="">
+      <span>PV 2025</span>
+    </a>
+
+    <!-- ===== BRIAN'S BW ===== -->
+    <a class="tile" href="projects/brians_bw.html">
+      <!-- PASTE THE COVER PHOTO LINK HERE (between the quotes in src="") -->
+      <img src="https://live.staticflickr.com/65535/55066233640_cd6ef9391d_b.jpg" alt="">
+      <span>Brian's BW</span>
+    </a>
+
+    <!-- ===== MSC (oldest) ===== -->
+    <a class="tile" href="projects/MSc.html">
+      <!-- PASTE THE COVER PHOTO LINK HERE (between the quotes in src="") -->
+      <img src="https://live.staticflickr.com/65535/54486753007_b87983996a_b.jpg" alt="">
+      <span>MSc</span>
+    </a>
 
   </main>
 

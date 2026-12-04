@@ -54,14 +54,161 @@ nav a {
 }
 
 /*
-  Front page feed:
-  Vertical stack of standalone images.
+  Feed layout: a vertical stack of single photos.
+  NOT USED RIGHT NOW. It's kept for the future "Feed" page
+  (feed.html), where single photos get posted more often than albums.
+  To use it, wrap the photos in <main class="feed"> on that page.
 */
 .feed {
   display: flex;
   flex-direction: column;
   gap: 4rem;
   padding: 4rem 1rem;
+}
+
+/*
+  Big page title, like "Albums" at the top of the home page
+  (<h1 class="page-title"> in index.html).
+*/
+.page-title {
+  /* Centre the title across the page. */
+  text-align: center;
+  /* Three times the normal text size. */
+  font-size: 3rem;
+  /*
+    Space around the title: 2rem above, 0 on the sides, 0 below.
+    No space below because the album grid already has its own padding on top.
+  */
+  margin: 2rem 0 0;
+}
+
+/* ==============================
+   HOME PAGE ALBUM TILES
+   Each album on the home page is a "tile": one cover photo,
+   darkened, with the album name in yellow on top.
+   (The HTML for these is in index.html, inside <main class="albums">.)
+   ============================== */
+
+/*
+  The tile itself (the <a class="tile"> link that wraps everything).
+*/
+.tile {
+  /* Make the whole tile a solid box (links are normally just inline text). */
+  display: block;
+  /* Every tile is the same wide rectangle: 3 units wide for every 2 tall. */
+  aspect-ratio: 3 / 2;
+  /* Dark grey shows when there's no photo yet (or while one is loading). */
+  background: #333;
+  /* Remove the underline that links get by default. */
+  text-decoration: none;
+  /*
+    "relative" makes this box the reference point for the album name below.
+    The name's "position: absolute" means "place me inside the nearest box
+    that has position: relative", which is this tile.
+  */
+  position: relative;
+  /* Trim off any part of the photo that would spill outside the tile. */
+  overflow: hidden;
+  /*
+    Let things INSIDE the tile size themselves relative to the tile's width.
+    This is what makes the "cqi" unit in the album name's font-size work
+    (see .tile span below). "inline-size" means "the width".
+  */
+  container-type: inline-size;
+}
+
+/*
+  The cover photo inside a tile.
+*/
+.tile img {
+  /* Stretch the photo to fill the whole tile, edge to edge. */
+  width: 100%;
+  height: 100%;
+  /*
+    Crop the photo to fit the 3:2 box instead of squashing it.
+    The photo keeps its natural shape. Only the edges get trimmed.
+  */
+  object-fit: cover;
+  /*
+    Darken the photo to 60% of its normal brightness ("greyed out"),
+    so the yellow album name stands out on top of it.
+    Lower number = darker. 100% = normal.
+  */
+  filter: brightness(60%);
+}
+
+/*
+  The album name (the <span> inside each tile).
+*/
+.tile span {
+  /*
+    Take the text out of the normal flow and lay it over the photo.
+    "inset: 0" pins its top, right, bottom and left edges to the tile's
+    edges, so the text box covers the whole tile.
+  */
+  position: absolute;
+  inset: 0;
+  /*
+    Flexbox centring: puts the text in the exact middle of the tile.
+    - justify-content: center  -> centred left-to-right
+    - align-items: center      -> centred top-to-bottom
+  */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Keep long names centred if they wrap onto two lines. */
+  text-align: center;
+  /* Mustard yellow. Change this colour code to try other shades. */
+  color: #E1AD01;
+  /*
+    Text size as a percentage of the TILE'S WIDTH, so the name keeps the
+    same proportion over the photo on every screen (big tile = big text,
+    small tile = smaller text). (It's already bold from the body rule.)
+    "cqi" = 1% of the tile's width, so 8cqi = 8% of the tile's width.
+    This only works because .tile has "container-type: inline-size".
+    Try 7cqi or 9cqi to fine-tune it.
+  */
+  font-size: 8cqi;
+}
+
+/*
+  The grid that holds all the tiles (<main class="albums"> in index.html).
+  On a computer: 2 tiles side by side, then the next 2 below, and so on.
+*/
+.albums {
+  /* Turn this box into a grid, so the tiles line up in rows and columns. */
+  display: grid;
+  /*
+    Two equal columns. "fr" means "a fraction of the leftover space",
+    so two 1fr columns each get half the width.
+  */
+  grid-template-columns: 1fr 1fr;
+  /* Space between the tiles (both between columns and between rows). */
+  gap: 1rem;
+  /*
+    Don't let the grid get wider than 1200px on big screens
+    (the same width as the widest photo groups in the albums).
+  */
+  max-width: 1200px;
+  /* "auto" on the left and right centres the grid on the page. */
+  margin: 0 auto;
+  /* Breathing room: 2rem above and below, 1rem on the left and right. */
+  padding: 2rem 1rem;
+}
+
+/*
+  On phones, show ONE tile per row instead of two.
+  This @media rule only applies when the screen matches the condition:
+  - max-width: 600px  -> a narrow screen (a phone held upright)
+  - max-height: 500px -> a short screen (a phone held sideways)
+  The comma means "or", so either one is enough.
+  It's the same condition used for phones at the bottom of this file.
+*/
+@media (max-width: 600px), (max-height: 500px) {
+  .albums {
+    /* One column taking the full width. */
+    grid-template-columns: 1fr;
+  }
 }
 
 /*
