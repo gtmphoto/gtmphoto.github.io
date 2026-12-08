@@ -39,18 +39,47 @@ body {
 }
 
 /*
-  Simple navigation bar.
-  Nothing fancy yet.
+  Navigation bar on the album pages: a Home link and an Albums drop-down.
 */
 nav {
   padding: 1rem;
   border-bottom: 1px solid #eee;
+  display: flex;          /* put the things inside nav side by side (Home, Albums) */
+  align-items: center;    /* line them up on the same middle line */
+  gap: 1rem;              /* space between Home and Albums */
 }
 
 nav a {
   margin-right: 1rem;
   text-decoration: none;
   color: black;
+}
+
+/*
+  The Albums drop-down (<details class="albums-menu">).
+*/
+.albums-menu {
+  position: relative;     /* the list below is placed relative to this spot */
+}
+
+.albums-menu summary {
+  cursor: pointer;        /* show a hand cursor so it looks clickable */
+}
+
+/*
+  The bulleted list of albums (<ul class="albums-list">).
+  It floats over the photos instead of pushing them down.
+*/
+.albums-list {
+  position: absolute;     /* take it out of the page flow so it floats on top */
+  top: 100%;              /* start right below the word "Albums" */
+  left: 0;                /* line its left edge up with "Albums" */
+  background: white;      /* solid background so photos don't show through */
+  border: 1px solid #eee; /* same light grey as the nav's bottom line */
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem; /* space inside; extra on the left for the bullets */
+  margin: 0;              /* remove the browser's default space around lists */
+  z-index: 10;            /* stack it above the photos */
+  white-space: nowrap;    /* keep each album name on one line */
 }
 
 /*

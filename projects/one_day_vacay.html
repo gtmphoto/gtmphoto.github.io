@@ -13,20 +13,39 @@
 
 <body>
 
-    <!-- 
-        Same navigation, same links
+    <!--
+        Navigation: a Home link, plus an "Albums" drop-down menu.
+        <details> is a built-in HTML element that opens and closes
+        when you click (or tap) its <summary>. No JavaScript needed.
     -->
     <nav>
         <a href="../index.html">Home</a>
-        <a href="MSc.html">MSc</a>
-        <a href="brians_bw.html">Brian's BW</a>
-        <a href="pv_2025.html">PV 2025</a>
-        <a href="final_battle.html">Final Battle</a>
-        <a href="burnout.html">Burnout</a> 
-        <a href="one_day_vacay.html">One-Day-Vacay</a>
-        <a href="at_the_nat.html">@ the Nat</a>
-        <a href="interior.html">Interior</a>
-        <a href="summer_26.html">Summer 26</a>
+
+        <!-- The drop-down. Closed by default; click "Albums" to open it. -->
+        <details class="albums-menu">
+
+            <!-- The word you click on to open/close the menu. -->
+            <summary>Albums</summary>
+
+            <!--
+                A bulleted list of the album links. Only shown when the menu is open.
+                <ul> = "unordered list": the browser puts each item on its own line
+                with a bullet point in front of it.
+                <li> = "list item": one bullet point. Each album link goes inside one.
+            -->
+            <ul class="albums-list">
+                <!-- Newest album first. To add a new album, put its line at the top. -->
+                <li><a href="summer_26.html">Summer 26</a></li>
+                <li><a href="interior.html">Interior</a></li>
+                <li><a href="at_the_nat.html">@ the Nat</a></li>
+                <li><a href="one_day_vacay.html">One-Day-Vacay</a></li>
+                <li><a href="burnout.html">Burnout</a></li>
+                <li><a href="final_battle.html">Final Battle</a></li>
+                <li><a href="pv_2025.html">PV 2025</a></li>
+                <li><a href="brians_bw.html">Brian's BW</a></li>
+                <li><a href="MSc.html">MSc</a></li>
+            </ul>
+        </details>
     </nav>
 
     <!--
