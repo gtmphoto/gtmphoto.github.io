@@ -12,6 +12,17 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
 
 /*
+  Smooth scrolling for the whole site.
+  When you click a link that goes somewhere on the SAME page (like the
+  "Back to top" button, href="#top"), the page glides there instead of
+  jumping instantly. It's on <html> because that's the part of the page
+  that actually scrolls. To turn it off, delete this rule.
+*/
+html {
+  scroll-behavior: smooth;
+}
+
+/*
   Global reset:
   Removes browser default spacing so we start clean.
   It also sets the font for the whole site. Every element inside <body>
@@ -53,6 +64,34 @@ nav a {
   margin-right: 1rem;
   text-decoration: none;
   color: black;
+}
+
+/*
+  "Back to top" button at the bottom of every page
+  (<footer class="back-to-top"> on the home page and album pages).
+*/
+.back-to-top {
+  /* Centre the link across the page. */
+  text-align: center;
+  /*
+    Space around the footer: 2rem above, 1rem on the sides, 3rem below,
+    so the button isn't squashed against the last photo or the bottom edge.
+  */
+  padding: 2rem 1rem 3rem;
+}
+
+/*
+  The link inside the footer, styled to look like a button.
+*/
+.back-to-top a {
+  /* Black text, the same as the nav links. */
+  color: black;
+  /* Remove the underline that links get by default. */
+  text-decoration: none;
+  /* A thin black box around the text makes it look like a button. */
+  border: 1px solid black;
+  /* Space inside the box: 0.5rem above and below, 1rem left and right. */
+  padding: 0.5rem 1rem;
 }
 
 /*
