@@ -149,7 +149,6 @@ nav a {
   */
   margin: 2rem 0 0;
 }
-
 /* ==============================
    HOME PAGE ALBUM TILES
    Each album on the home page is a "tile": one cover photo,
@@ -304,6 +303,12 @@ img {
 */
 .feed img {
   max-width: 900px;   /* try 700–1100px and see what feels right */
+  /*
+    Fill the width of the feed (inside its 1rem side padding), the same
+    way album photos do. This makes photos shrink to fit a phone screen,
+    with a thin white border on each side.
+  */
+  width: 100%;
 }
 
 :root {

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit the width of a phone screen instead of zooming out. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- The text shown in the browser tab. -->
+  <title>GTM — Feed</title>
+
+  <!-- The same shared stylesheet as every other page. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!--
+    Menu bar at the top left, with a link back to the home page (Albums).
+    It's the same <nav> as on the home page, so it looks the same.
+  -->
+  <nav>
+    <!-- Clicking "Albums" opens index.html (the home page with the album tiles). -->
+    <a href="index.html">Albums</a>
+  </nav>
+
+  <!-- Big centred page title, styled by .page-title in css/style.css. -->
+  <h1 class="page-title">Feed</h1>
+
+  <!--
+    The feed: one column of single photos, NEWEST AT THE TOP.
+    class="feed" connects it to the .feed and .feed img rules in
+    css/style.css (space between photos, max 900px wide on a computer,
+    shrinks to fit on a phone).
+  -->
+  <main class="feed">
+
+    <!--**********************
+     * FEED PHOTO TEMPLATE    *
+     **************************
+      To add a new photo:
+      1. Copy the 4 template lines below (the banner and the <img> line).
+      2. Paste them right UNDER this template, above the other photos,
+         so the newest photo is always at the top.
+      3. In your copy, "uncomment" the img line: delete the comment
+         markers (less-than sign, !, two dashes) at the start of it,
+         and the two dashes and greater-than sign at the end of it.
+      4. Paste the photo link between the quotes in src="".
+      5. Describe the photo between the quotes in alt="" (optional, but
+         it's read out by screen readers and shown if the photo fails to load).
+    -->
+
+    <!-- ========================= -->
+    <!-- FEED PHOTO: DESCRIPTION   -->
+    <!-- ========================= -->
+    <!--<img src="" alt="" loading="lazy">-->
+
+    <!-- ===== PASTE NEW PHOTOS BELOW THIS LINE ===== -->
+
+    <!-- ========================================= -->
+    <!-- FEED PHOTO: EXAMPLE (Summer 26 cover)     -->
+    <!-- Replace or delete this one when you like. -->
+    <!-- ========================================= -->
+    <img src="https://live.staticflickr.com/65535/54172762614_db22c16843_b.jpg" alt="" loading="lazy">
+
+  </main>
+
+  <!--
+    "Back to top" button, centred at the bottom of the page.
+    Same as on the other pages: href="#top" jumps to the top of this page.
+  -->
+  <footer class="back-to-top">
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+</body>
+</html>

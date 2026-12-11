@@ -20,6 +20,17 @@
 <body>
 
   <!--
+    Menu bar at the top left, with a link to the Feed page.
+    <nav> is the same tag the album pages use for their "Home" link,
+    so it gets the same look from the "nav" and "nav a" rules
+    in css/style.css (black text, no underline, thin line underneath).
+  -->
+  <nav>
+    <!-- Clicking "Feed" opens feed.html (in the same folder as this page). -->
+    <a href="feed.html">Feed</a>
+  </nav>
+
+  <!--
     Page title, shown above the album tiles.
     <h1> means "the main heading of this page".
     class="page-title" lets the stylesheet make it big and centred,
